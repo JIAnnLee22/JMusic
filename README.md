@@ -1,33 +1,18 @@
-# Kotlin Multiplatform project
+# JMusic -- KMP + CMP打造的跨端音乐软件
+这个项目主要是使用kotlin跨平台能力打造跨平台音乐软件；安卓（主要开发方向）、桌面（主要是Linux）、ios（计划外，无开发环境）；KMP真是好文明，要是桌面端能编译成Native就好了。
 
-This project is targeting Android, iOS, Desktop (fast UI development with Compose Hot Reload), built with
-the [Kotlin Toolchain](https://kotlin-toolchain.org/latest/).
+## 基础框架
+- KMP + CMP共享逻辑与UI
+- 数据库 Room KMP
+- 简单键值对 DataStore KMP
+- 依赖注入 Koin
+- 图片加载 Coil 3
+- 网络请求 Ktor
 
-- [/androidApp](./androidApp) contains the Android application.
-- [/desktopApp](./desktopApp) contains the desktop (JVM) application.
-- [/iosApp](./iosApp) contains the iOS application.
-- [/shared](./shared) holds the code shared across your applications — Compose UI,
-  business logic, and platform-specific implementations. [src](./shared/src) is for common code; the
-  sibling `src@<platform>` folders (for example `src@android`) hold code compiled only for the platform named in the
-  folder.
+## 平台差异
+- 安卓 Media3
+- Linux FFmpeg/VLCJ/JavaFx Media
 
-The `kotlin` (macOS/Linux) and `kotlin.bat` (Windows) scripts in the project root are self-bootstrapping wrappers for
-the Kotlin Toolchain: they download the pinned toolchain version on first use, so no separate installation is required.
-Build the whole project with `./kotlin build`.
+## 待办事项
+- 本地音乐播放
 
-### Running
-
-Run each module from the command line:
-
-- Android app: `./kotlin run -m androidApp`
-- Desktop app: `./kotlin run -m desktopApp`
-- iOS app: `./kotlin run -m iosApp`
-
-### Testing
-
-Run the project's tests with `./kotlin test`, or `./kotlin test -m <module>` for a single module.
-
----
-
-Learn more
-about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html), [Kotlin Toolchain](https://kotlin-toolchain.org/latest/), [Compose Multiplatform](https://kotlinlang.org/compose-multiplatform/), [Kotlin/Wasm](https://kotl.in/wasm/), [Ktor](https://ktor.io/).
